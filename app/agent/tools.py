@@ -1,7 +1,8 @@
-from app.db.database import SessionLocal
-from app.db.models import Employee, SecurityLog, AuditLog
-from langchain_core.tools import tool
 from langchain_core.runnables import RunnableConfig
+from langchain_core.tools import tool
+
+from app.db.database import SessionLocal
+from app.db.models import AuditLog, Employee, SecurityLog
 
 
 def _format_employee(emp: Employee) -> str:

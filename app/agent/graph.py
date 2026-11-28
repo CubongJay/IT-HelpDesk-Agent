@@ -1,21 +1,19 @@
-from app.agent.state import AgentState
+from typing import Literal
+
+from langchain_core.messages import SystemMessage
 from langgraph.prebuilt import ToolNode
 from langgraph.graph import END, START, StateGraph
-from langchain_core.messages import SystemMessage
-from app.agent.prompts import SYSTEM_PROMPT
-from app.agent.llm import get_llm
-
-from app.agent.tools import ALL_TOOLS, RISKY_TOOLS, SAFE_TOOLS
-
-from typing import Literal
-import os
-
 from langgraph.checkpoint.postgres import PostgresSaver
 from psycopg import Connection
 from psycopg.rows import dict_row
-from dotenv import load_dotenv
 
-load_dotenv()
+from app.agent.llm import get_llm
+from app.agent.prompts import SYSTEM_PROMPT
+from app.agent.state import AgentState
+from app.agent.tools import ALL_TOOLS, RISKY_TOOLS, SAFE_TOOLS
+from app.config import get_settings
+
+settings = get_settings()
 
 
 def agent_node(state: AgentState) -> dict:
@@ -60,12 +58,10 @@ builder.add_conditional_edges("agent", route_after_agent_node)
 builder.add_edge("safe_tools", "agent")
 builder.add_edge("risky_tools", "agent")
 
-raw_db_url = os.getenv(
-    "DATABASE_URL",
-    "postgresql://postgres:postgres@localhost:5432/helpdesk_db",
-).replace("postgresql+psycopg://", "postgresql://")
 
-conn = Connection.connect(raw_db_url, autocommit=True, row_factory=dict_row)
+conn = Connection.connect(
+    settings.postgres_checkpoint_url, autocommit=True, row_factory=dict_row
+)
 checkpointer = PostgresSaver(conn)
 checkpointer.setup()
 
