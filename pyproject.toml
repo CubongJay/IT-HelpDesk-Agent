@@ -13,8 +13,8 @@ dependencies = [
     "langgraph-checkpoint-postgres>=3.2.1",
     "grandalf>=0.8",
     "uvicorn>=0.54.0",
-    "dotenv>=0.9.9",
     "langchain-openai>=1.8.5",
+    "pydantic-settings>=2.16.3",
 ]
 
 
@@ -24,3 +24,9 @@ requires = ["uv_build>=0.13.3,<0.14.0"]
 build-backend = "uv_build"
 [tool.uv]
 package = false
+
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+    "isort>=9.0.2",
+]
