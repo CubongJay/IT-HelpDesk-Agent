@@ -19,6 +19,7 @@ def get_llm() -> BaseChatModel:
             api_key=settings.moonshot_api_key,
             base_url=settings.moonshot_base_url,
             temperature=1,
+            max_retries=3,
         )
 
     return init_chat_model(model=model, model_provider=provider, temperature=0)
