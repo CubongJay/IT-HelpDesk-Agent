@@ -29,4 +29,10 @@ package = false
 dev = [
     "black>=26.10.1",
     "isort>=9.0.2",
+    "pytest>=9.2.0",
+]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = [
+    "eval: end-to-end LLM trajectory evaluations requiring database and API key",
 ]
